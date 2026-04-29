@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frame Fling</title>
+    <link rel="stylesheet" href="./angry-birds.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="play-area" aria-label="Frame Fling game">
+        <canvas id="game-canvas" width="1280" height="720"></canvas>
+        <div class="hud">
+          <div>
+            <span>Level</span>
+            <strong id="level-readout">1</strong>
+          </div>
+          <div>
+            <span>Frame</span>
+            <strong id="frame-readout">0</strong>
+          </div>
+          <div>
+            <span>Birds</span>
+            <strong id="bird-readout">3</strong>
+          </div>
+          <div>
+            <span>Targets</span>
+            <strong id="target-readout">0</strong>
+          </div>
+          <div>
+            <span>Status</span>
+            <strong id="status-readout">Ready</strong>
+          </div>
+        </div>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      </section>
+
+      <aside class="debug-panel">
+        <div class="debug-header">
+          <div>
+            <p class="eyebrow">Command Debugger</p>
+            <h1>Frame Fling</h1>
+          </div>
+          <div class="level-actions" aria-label="Level select">
+            <button class="level-button is-active" data-level="1" type="button">Level 1</button>
+            <button class="level-button" data-level="2" type="button">Level 2</button>
+            <button class="level-button" data-level="3" type="button">Level 3</button>
+          </div>
+          <div class="debug-actions">
+            <button id="pause-button" type="button" title="Pause or resume">Pause</button>
+            <button id="step-button" type="button" title="Advance one physics frame">Step</button>
+            <button id="reset-button" type="button" title="Reset the level">Reset</button>
+          </div>
+        </div>
+
+        <div class="command-row">
+          <input
+            id="command-input"
+            type="text"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="help, goto 240, state bird, step 10"
+            aria-label="Debugger command"
+          />
+          <button id="run-command" type="button">Run</button>
+        </div>
+
+        <pre id="debug-output" class="debug-output" aria-live="polite"></pre>
+      </aside>
+    </main>
+
+    <script src="./matter.min.js"></script>
+    <script src="./angry-birds.js"></script>
+  </body>
+</html>
